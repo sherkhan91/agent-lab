@@ -3,61 +3,68 @@ from unittest import result
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
+from tools import calculator
 from tools.weather import get_weather
 from tools.currency import convert_currency
+from tools.calculator import calculate
 import json
 
 load_dotenv()
 
 client =  genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
-
-
 client = genai.Client(
     api_key=os.getenv("GEMINI_API_KEY")
 )
 MODEL = "gemini-3.5-flash-lite"
 
-weather_tool = {
-    "type": "function",
-    "name": "get_weather",
-    "description": "Get the current weather information for a given city",
-    "parameters": {
+weather_function = types.FunctionDeclaration(
+    name="get_weather",
+    description="Get weather information for a city",
+    parameters_json_schema={
         "type": "object",
         "properties": {
-            "city": {
-                "type": "string",
-                "description": "Name of city"
-            }
+            "city": {"type": "string"}
         },
         "required": ["city"]
     }
-}
+)
 
-
-currency_tool = {
-    "type": "function",
-    "name": "convert_currency",
-    "description": "give the amount and conversion rate and it gives back converted amount.",
-    "parameters": {
+currency_function = types.FunctionDeclaration(
+    name="convert_currency",
+    description="Convert an amount between currencies using the configured exchange rates.",
+    parameters_json_schema={
         "type": "object",
         "properties": {
-            "amount": {
-                "type": "number",
-                "description": "original amount"
-            },
-            "rate":{
-                "type": "number",
-                "description": "conversion rate"
-            }
+            "amount": {"type": "number"},
+            "from_currency": {"type": "string"},
+            "to_currency": {"type": "string"}
         },
-        "required":["amount", "rate"]
+        "required": [
+            "amount",
+            "from_frequency",
+            "to_currency"
+        ]
     }
-}
+)
+
+
+calculator_function = types.FunctionDeclaration(
+    name="calculate",
+    description="Evaluate a mathematical expression.",
+    parameters_json_schema={
+        "type": "object",
+        "properties": {
+            "expression": {"type": "string"}
+        },
+        "required": ["expression"]
+    }
+)
 
 
 available_functions = {
     "get_weather": get_weather,
-    "convert_currency": convert_currency
+    "convert_currency": convert_currency,
+    "calculate": calculate
 }
 
 def execute_function(name, arguments):
