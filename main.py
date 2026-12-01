@@ -11,28 +11,6 @@ load_dotenv()
 
 client =  genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-# response = client.models.generate_content(
-#     model="gemini-3.5-flash-lite",
-#     contents=""" 
-#     Explain the difference between:
-#     1. Conventional Python programming
-#     2. An LLM
-#     3. An AI agent
-
-#     Use examples from Django backend development.
-#     """,
-#     config=types.GenerateContentConfig(
-#         system_instruction="""
-#         You are a senior Python software architect.
-
-#         Explain technical concepts to experienced backend developers.
-#         Use practical python examples.
-#         Avoid unnecessary theoretical explanations.
-#         """
-#     )
-    
-# )
-# print(response.text)
 
 client = genai.Client(
     api_key=os.getenv("GEMINI_API_KEY")
