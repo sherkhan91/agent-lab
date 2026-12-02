@@ -14,10 +14,11 @@ def convert_currency(
         ("GBP", "EUR"): 1.16,
         ("USD", "GBP"): 0.75
     }
-    from_currency = from_currency.lower()
-    to_currency = to_currency.lower()
+    from_currency = from_currency.upper()
+    to_currency = to_currency.upper()
 
     key = (from_currency, to_currency)
+    print(f"currency key is: {key}")
 
     if from_currency == to_currency:
         rate =  1.0
